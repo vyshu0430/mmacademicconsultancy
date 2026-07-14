@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-navy: #0A2540;
+  --color-primary-navy-dark: #071E33;
+  --color-primary-navy-light: #1E3A8A;
+  --color-accent-gold: #2563EB;
+  --color-accent-gold-hover: #1D4ED8;
+  --color-neutral-light: #F8FAFC;
+  
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-light: #F8FAFC;
+  
+  --color-pastel-cyan: #E0F7FA;
+  --color-pastel-blue: #E8F0FE;
+  --color-pastel-teal: #E0F2F1;
+  --color-pastel-green: #E8F5E9;
+  
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #0F172A;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Reusable Glass Effect - customized to look like solid cards with light borders */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove gradient text - keep solid dark color */
+.gold-gradient-text {
+  color: #0A2540;
+}
+
+/* Remove glowing shadow - change to clean border highlight */
+.gold-glow {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
