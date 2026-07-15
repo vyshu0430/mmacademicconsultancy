@@ -25,6 +25,7 @@
   --background: #FFFFFF;
   --foreground: #0F172A;
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {

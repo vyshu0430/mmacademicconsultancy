@@ -18,8 +18,30 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
 
-  const handleLinkClick = () => {
-    setMobileMenuOpen(false);
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const targetId = href.replace("#", "");
+      const elem = document.getElementById(targetId);
+      if (elem) {
+        setMobileMenuOpen(false);
+        // Small delay so menu closes immediately before scroll starts
+        setTimeout(() => {
+          const headerOffset = 80;
+          const elementPosition = elem.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
+        }, 10);
+      } else {
+        setMobileMenuOpen(false);
+      }
+    } else {
+      setMobileMenuOpen(false);
+    }
   };
 
   return (
@@ -136,7 +158,7 @@ export const Header: React.FC = () => {
                       <a
                         key={link.label}
                         href={link.href}
-                        onClick={handleLinkClick}
+                        onClick={(e) => handleLinkClick(e, link.href)}
                         aria-current={isActive ? "page" : undefined}
                         className={`text-xs font-extrabold uppercase tracking-wider py-2 border-b border-slate-100 transition-colors duration-200 ${
                           isActive
@@ -151,7 +173,7 @@ export const Header: React.FC = () => {
                 </nav>
 
                 <div className="flex flex-col gap-3 pt-2">
-                  <a href="#contact" onClick={handleLinkClick}>
+                  <a href="#contact" onClick={(e) => handleLinkClick(e, "#contact")}>
                     <Button
                       variant="primary"
                       className="w-full text-xs font-bold uppercase py-3 bg-primary-navy text-white rounded-md"
